@@ -83,7 +83,35 @@ const scenes = [
     s += path([[wx,66,wz],[wx,-58,wz]], 2.2, "#b8860b", `stroke-dasharray="8 3" stroke-dashoffset="${(-t*60).toFixed(1)}"`);
     if (on) for (let i = 0; i < 12; i++) { const g = i*2.1 + t*23, l = 4 + ((t*5 + i*.37) % 1)*16;
       s += path([[wx, Math.sin(g)*6, wz], [wx + Math.cos(g)*l, Math.sin(g)*6 + Math.sin(g*1.7)*l, wz + 5]], 1.6, i%2 ? "#2aa8ff" : "#ffb21a"); }
-    return s + label(on ? "Wire electrical discharge turning (CWEDT)" : "Profile turned"); }
+    return s + label(on ? "Wire electrical discharge turning (CWEDT)" : "Profile turned"); },
+  // hot turning with MQL: the flame preheats the bar just ahead of the tool
+  (p, t) => { look(-.45, .4, 150);
+    const c = clamp(p/.92), X = 72 - 118*c, on = c < 1;
+    let s = block(-140,140,-96,-80,-40,40,DARK) + block(-136,-108,-80,-30,-22,22,TABLE) + cyl(0, [-130,0,0], 42, 30, DARK);
+    s += cyl(0, [-100,0,0], 32, X+100, STEEL) + cyl(0, [X,0,0], 25, 94-X, [226,150,90]);
+    for (let i = 0; i < 3; i++) { const g = t*6 + i*2.094; if (depth([0,Math.cos(g),Math.sin(g)]) > 0) s += path([[-98,32*Math.cos(g),32*Math.sin(g)],[X-2,32*Math.cos(g),32*Math.sin(g)]], 1.3, "#7b8794"); }
+    // heating torch above the uncut side
+    const hx = X - 24;
+    if (on) for (let i = 0; i < 14; i++) { const k = (t*3 + i*.618) % 1, [u,v] = P(hx + ((i*29)%17 - 8)*k, 62 - 30*k, ((i*41)%13 - 6)*k);
+      s += `<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(4.5 - 3*k).toFixed(1)}" fill="${k < .4 ? "#ffc233" : "#ff5a1a"}" opacity="${(.9 - .6*k).toFixed(2)}"/>`; }
+    s += cyl(1, [hx,62,0], 7, 24, BRASS, 14) + cyl(1, [hx,86,0], 11, 20, DARK, 14);
+    // tool holder, insert, curling chip and oil mist
+    s += block(X-9,X+9,-12,3,34,86,HUB) + block(X-6,X+6,-7,3,25,34,BRASS);
+    if (on) { const chip = []; for (let i = 0; i <= 26; i++) { const g = i*.55 - t*14, r = 3 + i*.28; chip.push([X+6+i*1.3 + Math.cos(g)*r, -6 - i*i*.07 + Math.sin(g)*r, 31]); }
+      s += path(chip, 2, "#3e6f9e") + nozzle(X, 4, 30, t); }
+    return s + label(on ? "Hot turning with MQL · preheated workpiece" : "Turning pass complete"); },
+  // near-dry EDM with a rotating tool electrode
+  (p, t) => { look(-.5, .55, 168);
+    const c = clamp(p/.9), on = c < 1, y = 10 - 9*c, a = t*8;
+    let s = block(-120,120,-76,-58,-60,60,DARK) + block(-76,76,-58,0,-42,42,STEEL);
+    const hole = []; for (let i = 0; i <= 28; i++) hole.push([18*Math.cos(i*Math.PI/14), .5, 18*Math.sin(i*Math.PI/14)]);
+    s += `<polygon points="${pts(hole)}" fill="#3a2418" opacity="${(.35 + .65*c).toFixed(2)}"/>`;
+    s += cyl(1, [0,y,0], 13, 66, BRASS, 20) + cyl(1, [0,y+66,0], 24, 22, HUB) + cyl(1, [0,y+88,0], 32, 30, TABLE);
+    for (let i = 0; i < 3; i++) { const g = a + i*2.094; if (depth([Math.cos(g),0,Math.sin(g)]) > 0) s += path([[13*Math.cos(g),y+4,13*Math.sin(g)],[13*Math.cos(g+.7),y+62,13*Math.sin(g+.7)]], 1.6, "#8a6414"); }
+    if (on) { for (let i = 0; i < 14; i++) { const g = i*2.3 + t*19, l = 5 + ((t*4 + i*.43) % 1)*22, h = 2 + ((i*37)%11);
+        s += path([[14*Math.cos(g),2,14*Math.sin(g)], [(14+l)*Math.cos(g),2+h,(14+l)*Math.sin(g)]], 1.7, i%2 ? "#2aa8ff" : "#ffb21a"); }
+      s += nozzle(14, 2, 8, t); }
+    return s + label("Near-dry EDM · rotating tool electrode"); }
 ];
 
 if (stage) {
