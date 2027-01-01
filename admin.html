@@ -81,12 +81,12 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
-const NAMES={name:"Full name",short:"Short name (top bar)",initials:"Initials",photo:"Photo",role:"Title under the name",tagline:"Headline sentence",scholar:"Google Scholar link",emails:"Email addresses",orcid:"ORCID iD",openalex:"OpenAlex author ID (citation counts)",cvDate:"Add online papers from this year",numbers:"Number boxes",about:"About me",research:"Research interests",teaching:"Teaching interests",academic:"Academic positions",industry:"Industry and training",education:"Education",honours:"Honours",books:"Books",patents:"Patents",grants:"Research grants",service:"Academic service",publications:"Publications"};
+const NAMES={name:"Full name",short:"Short name (top bar)",initials:"Initials",photo:"Photo",role:"Title under the name",tagline:"Headline sentence",scholar:"Google Scholar link",emails:"Email addresses",orcid:"ORCID iD",openalex:"OpenAlex author ID (citation counts)",cvDate:"Add online papers from this year",numbers:"Number boxes",about:"About me",research:"Research interests",teaching:"Teaching interests",academic:"Academic positions",industry:"Industry and training",education:"Education",honours:"Honours",books:"Books",patents:"Patents",grants:"Research grants",service:"Academic service",publications:"Publications",citationsByYear:"Citations by year"};
 const label=k=>NAMES[k]||k.replace(/^./,c=>c.toUpperCase());
 // field names for the lists whose entries are plain rows
-const COLS={numbers:["Number","Label"],education:["Degree","College and years","Thesis"],books:["Title","Authors, publisher, year"],patents:["Title","Number and year"],grants:["Years","Project"],service:["Heading","Details"]};
+const COLS={numbers:["Number","Label"],education:["Degree","College and years","Thesis"],books:["Title","Authors, publisher, year"],patents:["Title","Number and year"],grants:["Years","Project"],citationsByYear:["Year","Citations"],service:["Heading","Details"]};
 const job={dates:"",role:"",place:"",description:""};
-const NEW={numbers:["",""],education:["","",""],books:["",""],patents:["",""],grants:["",""],service:["",""],academic:job,industry:job,publications:{n:0,type:"journal",year:new Date().getFullYear(),text:""}};
+const NEW={citationsByYear:["",""],numbers:["",""],education:["","",""],books:["",""],patents:["",""],grants:["",""],service:["",""],academic:job,industry:job,publications:{n:0,type:"journal",year:new Date().getFullYear(),text:""}};
 // lists where a new entry goes first
 const FIRST=new Set(["academic","industry","education","books","patents","grants","publications","honours"]);
 
@@ -118,8 +118,8 @@ const moveButtons=(arr,i)=>{
 };
 const open=new Set();
 // one short line of help shown on each main box
-const HINTS={numbers:"Numbers at the top",about:"Paragraphs about you",research:"Topics",teaching:"Courses",academic:"University posts",industry:"Industry jobs",education:"Degrees",publications:"Journal and conference papers",books:"Books",patents:"Patents",grants:"Funded projects",honours:"Awards",service:"Reviewing and committees",emails:"Shown under Contact"};
-const ICONS={basics:"📇",numbers:"🔢",about:"👤",research:"🔬",teaching:"🧑‍🏫",academic:"🏛️",industry:"🏭",education:"🎓",publications:"📄",books:"📚",patents:"💡",grants:"💰",honours:"🏅",service:"🤝",emails:"✉️"};
+const HINTS={numbers:"Numbers at the top",about:"Paragraphs about you",research:"Topics",teaching:"Courses",academic:"University posts",industry:"Industry jobs",education:"Degrees",publications:"Journal and conference papers",books:"Books",patents:"Patents",grants:"Funded projects",honours:"Awards",service:"Reviewing and committees",citations:"Chart under the animation",emails:"Shown under Contact"};
+const ICONS={citations:"📊",basics:"📇",numbers:"🔢",about:"👤",research:"🔬",teaching:"🧑‍🏫",academic:"🏛️",industry:"🏭",education:"🎓",publications:"📄",books:"📚",patents:"💡",grants:"💰",honours:"🏅",service:"🤝",emails:"✉️"};
 function box(id,title,...kids){
   const d=el("details",{open:open.has(id)},el("summary",{},ICONS[id]?el("span",{className:"ic",textContent:ICONS[id]}):null,title,HINTS[id]?el("span",{className:"hint",textContent:HINTS[id]}):null),...kids);
   d.dataset.id=id;
@@ -184,13 +184,26 @@ function filter(){
   for(const d of $("form").children)walk(d,false);
 }
 $("find").oninput=filter;
+// the chart has two sources: counted automatically, or the numbers typed here
+function citationsBox(){
+  const choice=(value,text)=>{
+    const r=el("input",{type:"radio",name:"cites",checked:(data.citationsSource||"openalex")===value,onchange:()=>{data.citationsSource=value;changed()}});
+    return el("label",{className:"check"},r,text);
+  };
+  data.citationsByYear||=[];
+  return box("citations","Citations chart",
+    choice("openalex","Automatic (OpenAlex): updates by itself every year"),
+    choice("manual","Manual: show the numbers typed below, for example from Google Scholar"),
+    field(data,"citationsByYear","citations.rows"));
+}
 function draw(){
   $("find").hidden=$("help").hidden=!base;
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   // the single fields sit together in one box, the lists each get their own
-  const single=Object.keys(data).filter(k=>!Array.isArray(data[k]));
-  $("form").replaceChildren(box("basics","Name, photo and links",...single.map(k=>field(data,k,k))),...Object.keys(data).filter(k=>Array.isArray(data[k])).map(k=>field(data,k,k)));
+  const own=k=>k==="citationsSource"||k==="citationsByYear";
+  const single=Object.keys(data).filter(k=>!own(k)&&!Array.isArray(data[k]));
+  $("form").replaceChildren(box("basics","Name, photo and links",...single.map(k=>field(data,k,k))),...Object.keys(data).filter(k=>!own(k)&&Array.isArray(data[k])).map(k=>field(data,k,k)),citationsBox());
   filter();
   scrollTo(0,y);
 }

@@ -192,12 +192,12 @@ const refresh = () => {
   showPubs();
 };
 // citations per year; a new year appears by itself once OpenAlex counts it
-function drawChart(years) {
+function drawChart(years, source) {
   const data = years.filter(y => y.cited_by_count > 0).sort((a, b) => a.year - b.year).slice(-15);
   if (!data.length) return;
   const svg = (tag, at, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; };
   const max = Math.max(...data.map(d => d.cited_by_count)), slot = 320 / data.length, w = Math.min(slot - 4, 26), base = 122, tall = 104;
-  const note = "Source: OpenAlex";
+  const note = "Source: " + source;
   $("chartNote").textContent = note;
   $("bars").replaceChildren(svg("line", {x1: 0, x2: 320, y1: base, y2: base, stroke: "#d5dde6"}), ...data.map((d, i) => {
     const h = Math.max(2, d.cited_by_count / max * tall), x = i * slot + (slot - w) / 2, y = base - h, r = Math.min(3, h);
@@ -213,7 +213,10 @@ function drawChart(years) {
   }));
   $("chart").hidden = false;
 }
-get("https://api.openalex.org/authors/" + S.openalex + "?select=counts_by_year").then(a => drawChart(a.counts_by_year || [])).catch(() => {});
+// the editor can switch to typed numbers; with none typed, the automatic count is shown
+const typed = (S.citationsByYear || []).map(([y, c]) => ({year: Number(y), cited_by_count: Number(String(c).replace(/,/g, ""))})).filter(d => d.year && d.cited_by_count > 0);
+if (S.citationsSource === "manual" && typed.length) drawChart(typed, "Google Scholar");
+else get("https://api.openalex.org/authors/" + S.openalex + "?select=counts_by_year").then(a => drawChart(a.counts_by_year || [], "OpenAlex")).catch(() => {});
 async function live() {
   try {
     const works = (await get("https://api.openalex.org/works?filter=author.id:" + S.openalex + "&per-page=200&select=title,publication_year,doi,cited_by_count,type,primary_location")).results || [];

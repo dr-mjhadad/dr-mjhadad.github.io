@@ -858,5 +858,7 @@ window.SITE={
  ],
  "orcid": "0000-0001-9944-9817",
  "openalex": "A5061102495",
- "cvDate": 2027
-}
+ "cvDate": 2027,
+ "citationsSource": "openalex",
+ "citationsByYear": []
+};
