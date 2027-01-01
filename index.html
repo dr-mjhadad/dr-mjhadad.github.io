@@ -29,9 +29,6 @@ h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:8px 0}
 .stage{color:var(--ink)}
 #stage{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;user-select:none}
 .spinhint{text-align:center;font-size:12.5px;color:var(--mute)}
-.scenes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.scenes button{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer}
-.scenes button[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}
 .chart{grid-column:4;border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px}
 .chart[hidden]{display:none}
 .chart figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
@@ -91,7 +88,6 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var
     <div class="stage">
       <svg id="stage" viewBox="0 0 320 300" role="img" aria-label="Animation: MQL surface grinding, cylindrical grinding, wire electrical discharge turning, MQL hot turning and near-dry EDM"></svg>
       <p class="spinhint">&#8635; Drag to rotate 360&deg;</p>
-      <div class="scenes"><button type="button">Surface grinding</button><button type="button">Cylindrical grinding</button><button type="button">Wire EDM turning</button><button type="button">MQL hot turning</button><button type="button">Near-dry EDM</button></div>
     </div>
   </div>
   <div class="stats" id="stats"></div>

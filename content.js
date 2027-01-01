@@ -1,6 +1,6 @@
 window.SITE={
- "name": "Mohammadjafar Hadad",
- "short": "Dr. M. J. Hadad",
+ "name": "Dr. Mohammadjafar Hadad",
+ "short": "Dr. Mohammadjafar Hadad",
  "initials": "MH",
  "photo": "images/photo.jpg",
  "role": "Associate Professor of Mechanical Engineering · University of Tehran",
