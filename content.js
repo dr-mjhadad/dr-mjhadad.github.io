@@ -30,7 +30,7 @@ window.SITE={
  ],
  "about": [
   "Mechanical and manufacturing engineering academic with appointments in Qatar, Iran, Oman and Vietnam, and doctoral and postdoctoral research at the Institute of Grinding Technology & Superfinishing (KSF), Furtwangen University, Germany.",
-  "Since 2025, Associate Professor of Mechanical Engineering at the College of Engineering, University of Tehran, where he also served from 2014 to 2022 and founded and headed the Sustainable Machining Lab. He was Assistant Professor at the University of Doha for Science and Technology (2022–2026).",
+  "Since 2025, Associate Professor of Mechanical Engineering at the College of Engineering, University of Tehran, where he also served from 2014 to 2022 and founded and headed the Sustainable Machining Lab. He was Assistant Professor at the University of Doha for Science and Technology (2022–2025).",
   "Featured in the list of the world's top 2% scientists for 2019 to 2024."
  ],
  "research": [
@@ -70,7 +70,7 @@ window.SITE={
    "description": ""
   },
   {
-   "dates": "2022 – 2026",
+   "dates": "2022 – 2025",
    "role": "Assistant Professor, Mechanical Engineering",
    "place": "University of Doha for Science and Technology, Qatar",
    "description": ""
