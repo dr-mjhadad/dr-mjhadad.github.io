@@ -70,7 +70,7 @@ label.check input{width:auto;margin-right:6px}
 <script src="content.js"></script>
 <script>
 // address of the Cloudflare login server. Empty: log in with a GitHub token. Set: log in with username and password.
-const SERVER="https://hadad-editor.sridhar-mohanasundararajan.workers.dev";
+const SERVER="https://hadad-editor.msriphd.workers.dev";
 const REPO="dr-mjhadad/dr-mjhadad.github.io",API=SERVER?SERVER+"/repo":"https://api.github.com/repos/"+REPO,KEY=SERVER?"hadadEditorSession":"hadadEditorKey";
 const $=id=>document.getElementById(id);
 let data=window.SITE,dirty=false,token=localStorage.getItem(KEY)||"",base=null;
