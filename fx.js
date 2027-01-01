@@ -1,4 +1,4 @@
-// Hero animation (grinding and EDM, drag to rotate), living background and mouse sparks.
+// Hero animation (grinding and EDM, drag to rotate), turning wheels and mouse sparks.
 (() => {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = v => Math.max(0, Math.min(1, v));
@@ -131,13 +131,12 @@ if (stage) {
   draw(performance.now()); requestAnimationFrame(loop);
 }
 
-/* ---------- background: dot grid and slowly turning wheels; mouse: grinding sparks ---------- */
+/* ---------- background: slowly turning wheels; mouse: grinding sparks ---------- */
 const layer = cls => { const c = document.createElement("canvas"); c.className = cls; c.setAttribute("aria-hidden", "true"); document.body.prepend(c); return [c, c.getContext("2d")]; };
 const [bg, b] = layer("fx-bg"), [fg, f] = layer("fx-fg");
-const GAP = 30; let W, H, dots = [], bits = [], mx = -999, my = -999;
+let W, H, bits = [], mx = -999, my = -999;
 const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight;
-  for (const [c,x] of [[bg,b],[fg,f]]) { c.width = W*r; c.height = H*r; x.setTransform(r,0,0,r,0,0); }
-  dots = []; for (let y = GAP/2; y < H; y += GAP) for (let x = GAP/2; x < W; x += GAP) dots.push({x, y, ox: 0, oy: 0}); };
+  for (const [c,x] of [[bg,b],[fg,f]]) { c.width = W*r; c.height = H*r; x.setTransform(r,0,0,r,0,0); } };
 const ring = (x, y, r, a) => { b.save(); b.translate(x,y); b.rotate(a); b.strokeStyle = "rgba(29,78,121,.13)"; b.lineWidth = 2;
   for (const k of [1,.72,.24]) { b.beginPath(); b.arc(0,0,r*k,0,7); b.stroke(); }
   for (let i = 0; i < 36; i++) { b.rotate(Math.PI/18); b.beginPath(); b.moveTo(r*.86,0); b.lineTo(r,r*.07); b.stroke(); }
@@ -147,11 +146,6 @@ const frame = now => {
   const a = still.matches ? 0 : now/9000 + scrollY/500;
   b.clearRect(0,0,W,H);
   ring(W, H*.3, Math.min(230, W*.35), a); ring(0, H*.85, Math.min(170, W*.28), -a*1.4);
-  for (const d of dots) { let tx = 0, ty = 0;
-    if (!still.matches) { const dx = d.x-mx, dy = d.y-my, l = Math.hypot(dx,dy); if (l < 120 && l > 0) { const k = (120-l)*.35; tx = dx/l*k; ty = dy/l*k; } }
-    d.ox += (tx-d.ox)*.12; d.oy += (ty-d.oy)*.12;
-    b.fillStyle = Math.hypot(d.ox,d.oy) > 3 ? "rgba(240,122,26,.8)" : "rgba(29,78,121,.2)";
-    b.beginPath(); b.arc(d.x+d.ox, d.y+d.oy, 1.5, 0, 7); b.fill(); }
   f.clearRect(0,0,W,H);
   bits = bits.filter(s => (s.life -= .035) > 0);
   for (const s of bits) { s.vy += .22; const x = s.x, y = s.y; s.x += s.vx; s.y += s.vy;
