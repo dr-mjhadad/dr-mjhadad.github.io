@@ -131,9 +131,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script src="content.js"></script>
+<script src="snapshot.js"></script>
 <script>
 const S = window.SITE;
 const $ = id => document.getElementById(id);
+// saved figures, so the numbers still show when OpenAlex does not answer
+const SNAP = window.SNAPSHOT;
+if (SNAP) S.publications.forEach(p => p.saved = SNAP.cites[p.type[0] + p.n]);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const card = (...kids) => { const c = el("div", "", "card"); c.append(...kids); return c; };
 const pair = (id, items) => items.forEach(([h, p]) => $(id).append(card(el("h3", h), el("p", p))));
@@ -159,6 +163,7 @@ function showMetrics(rows, source) {
 const typedMetrics = (S.citedBy || []).filter(r => r[1] !== "" || r[2] !== "");
 const manualMetrics = S.citationsSource === "manual" && typedMetrics.length > 0;
 if (manualMetrics) showMetrics(typedMetrics, "Google Scholar");
+else if (SNAP) showMetrics(SNAP.metrics, "OpenAlex, " + SNAP.date);
 S.about.forEach(t => $("aboutText").append(el("p", t)));
 ["research", "teaching", "honours"].forEach(k => S[k].forEach(t => $(k).append(el("li", t))));
 ["academic", "industry"].forEach(k => S[k].forEach(j => $(k).append(card(el("div", j.dates, "date"), el("h3", j.role), el("p", j.place), el("p", j.description)))));
@@ -174,7 +179,8 @@ function showPubs() {
   const found = S.publications.filter(p => p.type === type && (p.text + " " + p.year).toLowerCase().includes(q))
     .sort((a, b) => b.year - a.year || b.n - a.n);
   const shown = all || q ? found : found.slice(0, 10);
-  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); const t = el("span", p.text); if (p.cites) t.append(" ", el("em", "Cited by " + p.cites, "cited"));
+  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); const t = el("span", p.text); const n = p.cites ?? p.saved;
+    if (n) t.append(" ", el("em", "Cited by " + n, "cited"));
     else { const g = el("a", "Google Scholar", "cited"); g.href = "https://scholar.google.com/scholar?q=" + encodeURIComponent((p.text.match(/[\u201c"](.+?)[\u201d"]/) || [0, p.text])[1]); g.target = "_blank"; g.rel = "noopener"; t.append(" ", g); } if (p.link) { t.append(" "); const a = el("a", "View"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
     d.append(el("b", String(p.year || "")), t); return d; }));
   $("count").textContent = shown.length + " of " + found.length + " shown";
@@ -239,6 +245,7 @@ function drawChart(years, source) {
 const typed = (S.citationsByYear || []).map(([y, c]) => ({year: Number(y), cited_by_count: Number(String(c).replace(/,/g, ""))})).filter(d => d.year && d.cited_by_count > 0);
 const manualChart = S.citationsSource === "manual" && typed.length > 0;
 if (manualChart) drawChart(typed, "Google Scholar");
+else if (SNAP) drawChart(SNAP.years.map(([year, n]) => ({year, cited_by_count: n})), "OpenAlex, " + SNAP.date);
 async function live() {
   try {
     const query = f => get("https://api.openalex.org/works?filter=" + f + "&per-page=200&select=id,title,publication_year,doi,cited_by_count,counts_by_year,type,primary_location").then(r => r.results || []);
