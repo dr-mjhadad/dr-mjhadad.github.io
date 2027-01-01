@@ -319,7 +319,8 @@ window.SITE={
    "n": 6,
    "type": "journal",
    "year": 2009,
-   "text": "M.H. Sadeghi, M.J. Haddad, T. Tawakoli, M. Emami, (2009) “Minimal quantity lubrication-MQL in grinding of Ti-6Al-4V titanium alloy”, International Journal of Advanced Manufacturing Technology, 44, 487-500."
+   "text": "M.H. Sadeghi, M.J. Haddad, T. Tawakoli, M. Emami, (2009) “Minimal quantity lubrication-MQL in grinding of Ti-6Al-4V titanium alloy”, International Journal of Advanced Manufacturing Technology, 44, 487-500.",
+   "openalexWork": "W2094119461"
   },
   {
    "n": 7,
@@ -331,25 +332,29 @@ window.SITE={
    "n": 8,
    "type": "journal",
    "year": 2008,
-   "text": "M.J. Haddad, A. Fadaei Tehrani, (2008) “Investigation of Cylindrical Wire Electrical Discharge Turning (CWEDT) of AISI D3 Tool Steel Based on Statistical Analysis”, Journal of Materials Processing Technology, 198, 77-85."
+   "text": "M.J. Haddad, A. Fadaei Tehrani, (2008) “Investigation of Cylindrical Wire Electrical Discharge Turning (CWEDT) of AISI D3 Tool Steel Based on Statistical Analysis”, Journal of Materials Processing Technology, 198, 77-85.",
+   "openalexWork": "W2036740602"
   },
   {
    "n": 9,
    "type": "journal",
    "year": 2008,
-   "text": "M.J. Haddad, A. Fadaei Tehrani, (2008) “Material removal rate (MRR) study in the Cylindrical Wire Electrical Discharge Turning (CWEDT) process”, Journal of Materials Processing Technology 199 369-378."
+   "text": "M.J. Haddad, A. Fadaei Tehrani, (2008) “Material removal rate (MRR) study in the Cylindrical Wire Electrical Discharge Turning (CWEDT) process”, Journal of Materials Processing Technology 199 369-378.",
+   "openalexWork": "W2034813290"
   },
   {
    "n": 10,
    "type": "journal",
    "year": 2010,
-   "text": "M.J. Haddad, F. Alihoseini, M. Hadi, M. Hadad, A. Fadaei Tehrani, A. Mohammadi, (2010) “An experimental investigation of cylindrical wire electrical discharge turning process”, International Journal of Advanced Manufacturing Technology, 46, 1119-1132."
+   "text": "M.J. Haddad, F. Alihoseini, M. Hadi, M. Hadad, A. Fadaei Tehrani, A. Mohammadi, (2010) “An experimental investigation of cylindrical wire electrical discharge turning process”, International Journal of Advanced Manufacturing Technology, 46, 1119-1132.",
+   "openalexWork": "W2015991932"
   },
   {
    "n": 11,
    "type": "journal",
    "year": 2009,
-   "text": "M.J. Haddad, M. Tajik, A. Fadaei Tehrani, A. Mohammadi, M. Hadi, (2009) “An experimental investigation of cylindrical wire electrical discharge turning process using Taguchi approach” International Journal of Material Forming, 2, 167-179."
+   "text": "M.J. Haddad, M. Tajik, A. Fadaei Tehrani, A. Mohammadi, M. Hadi, (2009) “An experimental investigation of cylindrical wire electrical discharge turning process using Taguchi approach” International Journal of Material Forming, 2, 167-179.",
+   "openalexWork": "W1990207142"
   },
   {
    "n": 12,
@@ -433,7 +438,8 @@ window.SITE={
    "n": 25,
    "type": "journal",
    "year": 2015,
-   "text": "F. Rajabinasab, M.J. Hadad, V. Abedini, R.A. Hajighorbani, (2015), “Investigation and study of the tool material and the dielectric fluid rate effect on the performance of near dry electrical discharge machining” Modares Mechanical Engineering, 15(13), 365-370."
+   "text": "F. Rajabinasab, M.J. Hadad, V. Abedini, R.A. Hajighorbani, (2015), “Investigation and study of the tool material and the dielectric fluid rate effect on the performance of near dry electrical discharge machining” Modares Mechanical Engineering, 15(13), 365-370.",
+   "openalexWork": "W3194352886"
   },
   {
    "n": 26,
@@ -511,7 +517,8 @@ window.SITE={
    "n": 38,
    "type": "journal",
    "year": 2020,
-   "text": "A. Moghadasi, M.J. Hadad, M. Kazemi, (2020), “Experimental Study on surface roughness and quality of Hybrid MQL and Thermally-Enhanced Turning of Stainless Steel 17-4 PH (AISI 630)” Iranian Journal of Manufacturing Engineering 6(8) 21-32."
+   "text": "A. Moghadasi, M.J. Hadad, M. Kazemi, (2020), “Experimental Study on surface roughness and quality of Hybrid MQL and Thermally-Enhanced Turning of Stainless Steel 17-4 PH (AISI 630)” Iranian Journal of Manufacturing Engineering 6(8) 21-32.",
+   "openalexWork": "W3199575103"
   },
   {
    "n": 39,
@@ -523,7 +530,8 @@ window.SITE={
    "n": 40,
    "type": "journal",
    "year": 2019,
-   "text": "M. AAli, G. Faraji, M. Sadrkhah, A. Fata, M.J. Hadad, (2019), “Evaluation of microstructure and tensile behavior of fine-grained AZ61 alloy tube processed by severe plastic deformation” Journal of Advanced Materials and Processing 7(3) 53-62."
+   "text": "M. AAli, G. Faraji, M. Sadrkhah, A. Fata, M.J. Hadad, (2019), “Evaluation of microstructure and tensile behavior of fine-grained AZ61 alloy tube processed by severe plastic deformation” Journal of Advanced Materials and Processing 7(3) 53-62.",
+   "openalexWork": "W3012972800"
   },
   {
    "n": 41,
@@ -805,7 +813,8 @@ window.SITE={
    "n": 12,
    "type": "conference",
    "year": 2011,
-   "text": "T. Tawakoli, M.J. Hadad, A. Daneshi, M.H. Sadeghi, B. Sadeghi, “Study on the effects of abrasive and coolant-lubricant types on minimum quantity lubrication-MQL grinding” ISAAT 2011 Stuttgart Germany."
+   "text": "T. Tawakoli, M.J. Hadad, A. Daneshi, M.H. Sadeghi, B. Sadeghi, “Study on the effects of abrasive and coolant-lubricant types on minimum quantity lubrication-MQL grinding” ISAAT 2011 Stuttgart Germany.",
+   "openalexWork": "W2099125868"
   },
   {
    "n": 13,

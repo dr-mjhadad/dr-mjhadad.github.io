@@ -174,7 +174,8 @@ function showPubs() {
   const found = S.publications.filter(p => p.type === type && (p.text + " " + p.year).toLowerCase().includes(q))
     .sort((a, b) => b.year - a.year || b.n - a.n);
   const shown = all || q ? found : found.slice(0, 10);
-  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); const t = el("span", p.text); if (p.cites) t.append(" ", el("em", "Cited by " + p.cites, "cited")); if (p.link) { t.append(" "); const a = el("a", "View"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); const t = el("span", p.text); if (p.cites) t.append(" ", el("em", "Cited by " + p.cites, "cited"));
+    else { const g = el("a", "Google Scholar", "cited"); g.href = "https://scholar.google.com/scholar?q=" + encodeURIComponent((p.text.match(/[\u201c"](.+?)[\u201d"]/) || [0, p.text])[1]); g.target = "_blank"; g.rel = "noopener"; t.append(" ", g); } if (p.link) { t.append(" "); const a = el("a", "View"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
     d.append(el("b", String(p.year || "")), t); return d; }));
   $("count").textContent = shown.length + " of " + found.length + " shown";
   $("more").hidden = !!q || found.length <= 10;
@@ -236,11 +237,20 @@ function drawChart(years, source) {
 }
 // the editor can switch to typed numbers; with none typed, the automatic count is shown
 const typed = (S.citationsByYear || []).map(([y, c]) => ({year: Number(y), cited_by_count: Number(String(c).replace(/,/g, ""))})).filter(d => d.year && d.cited_by_count > 0);
-if (S.citationsSource === "manual" && typed.length) drawChart(typed, "Google Scholar");
-else get("https://api.openalex.org/authors/" + S.openalex + "?select=counts_by_year").then(a => drawChart(a.counts_by_year || [], "OpenAlex")).catch(() => {});
+const manualChart = S.citationsSource === "manual" && typed.length > 0;
+if (manualChart) drawChart(typed, "Google Scholar");
 async function live() {
   try {
-    const works = (await get("https://api.openalex.org/works?filter=author.id:" + S.openalex + "&per-page=200&select=title,publication_year,doi,cited_by_count,counts_by_year,type,primary_location")).results || [];
+    const query = f => get("https://api.openalex.org/works?filter=" + f + "&per-page=200&select=id,title,publication_year,doi,cited_by_count,counts_by_year,type,primary_location").then(r => r.results || []);
+    const works = await query("author.id:" + S.openalex);
+    // some of the papers are filed outside the author profile: fetch those by their own record number
+    const extra = S.publications.map(p => p.openalexWork).filter(Boolean);
+    if (extra.length) works.push(...(await query("openalex:" + extra.join("|"))).filter(w => !works.some(x => x.id === w.id)));
+    if (!manualChart) {
+      const years = {};
+      works.forEach(w => (w.counts_by_year || []).forEach(c => years[c.year] = (years[c.year] || 0) + c.cited_by_count));
+      drawChart(Object.entries(years).map(([year, n]) => ({year: +year, cited_by_count: n})), "OpenAlex");
+    }
     if (!manualMetrics && works.length) {
       const all = works.map(w => w.cited_by_count), recent = works.map(w => (w.counts_by_year || []).filter(c => c.year >= since).reduce((n, c) => n + c.cited_by_count, 0));
       const sum = a => a.reduce((n, c) => n + c, 0), h = a => [...a].sort((x, y) => y - x).filter((c, i) => c > i).length, i10 = a => a.filter(c => c >= 10).length;
@@ -251,7 +261,7 @@ async function live() {
       total += w.cited_by_count;
       if (!w.title || /erratum|preprint|paratext|retraction/.test(w.type)) continue;
       const doi = doiOf(w.doi);
-      let p = match(w.title, w.publication_year);
+      let p = S.publications.find(x => x.openalexWork && w.id.endsWith("/" + x.openalexWork)) || match(w.title, w.publication_year);
       if (!p && w.publication_year >= S.cvDate && !known(w.title, doi)) p = add("journal", w.publication_year, w.title, w.primary_location?.source?.display_name || "", w.doi || "");
       if (p) { p.cites = w.cited_by_count; if (!p.link && w.doi) p.link = w.doi; }
     }

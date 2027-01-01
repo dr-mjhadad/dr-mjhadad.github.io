@@ -132,7 +132,7 @@ function field(obj,key,id){
     const rows=v.map((item,i)=>{
       if(typeof item==="string")return el("div",{},text(v,i,""),moveButtons(v,i));
       const title=(Array.isArray(item)?item[key==="numbers"?1:0]:item.text?item.year+" · "+item.text.slice(0,80):item.role)||"(new)";
-      return box(id+"."+i,title,moveButtons(v,i),...(Array.isArray(item)?item.map((x,k)=>text(item,k,COLS[key][k])):Object.keys(item).filter(k=>k!=="n").map(k=>field(item,k,id+"."+i+"."+k))));
+      return box(id+"."+i,title,moveButtons(v,i),...(Array.isArray(item)?item.map((x,k)=>text(item,k,COLS[key][k])):Object.keys(item).filter(k=>k!=="n"&&k!=="openalexWork").map(k=>field(item,k,id+"."+i+"."+k))));
     });
     const add=el("button",{type:"button",textContent:"➕ Add",onclick:()=>{
       const item=structuredClone(NEW[key]??""),at=FIRST.has(key)?0:v.length;
