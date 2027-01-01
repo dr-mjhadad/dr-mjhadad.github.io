@@ -3,7 +3,7 @@ window.SITE={
  "short": "Dr. M. J. Hadad",
  "initials": "MH",
  "photo": "images/photo.jpg",
- "role": "Mechanical & Manufacturing Engineering Academic",
+ "role": "Associate Professor of Mechanical Engineering · University of Tehran",
  "tagline": "Grinding, superfinishing and sustainable machining, with a focus on minimum quantity lubrication (MQL).",
  "scholar": "https://scholar.google.com/citations?user=lcbE6YsAAAAJ&hl=en",
  "emails": [
@@ -30,7 +30,7 @@ window.SITE={
  ],
  "about": [
   "Mechanical and manufacturing engineering academic with appointments in Qatar, Iran, Oman and Vietnam, and doctoral and postdoctoral research at the Institute of Grinding Technology & Superfinishing (KSF), Furtwangen University, Germany.",
-  "Assistant Professor at the University of Doha for Science and Technology (2022–2026) and previously Associate Professor at the University of Tehran, where he founded and headed the Sustainable Machining Lab.",
+  "Since 2025, Associate Professor of Mechanical Engineering at the College of Engineering, University of Tehran, where he also served from 2014 to 2022 and founded and headed the Sustainable Machining Lab. He was Assistant Professor at the University of Doha for Science and Technology (2022–2026).",
   "Featured in the list of the world's top 2% scientists for 2019 to 2024."
  ],
  "research": [
@@ -63,6 +63,12 @@ window.SITE={
   "Capstone project"
  ],
  "academic": [
+  {
+   "dates": "2025 – Present",
+   "role": "Associate Professor, Mechanical Engineering",
+   "place": "College of Engineering, University of Tehran, Iran",
+   "description": ""
+  },
   {
    "dates": "2022 – 2026",
    "role": "Assistant Professor, Mechanical Engineering",
