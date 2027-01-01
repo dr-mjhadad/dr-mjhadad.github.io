@@ -1,5 +1,5 @@
 window.SITE={
- "name": "Dr. Mohammadjafar Hadad",
+ "name": "Mohammadjafar Hadad",
  "short": "Dr. M. J. Hadad",
  "initials": "MH",
  "photo": "images/photo.jpg",
