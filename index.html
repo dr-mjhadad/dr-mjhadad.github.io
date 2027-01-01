@@ -61,6 +61,7 @@ ul.list li{background:var(--panel);border:1px solid var(--line);border-left:4px 
 .pub{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .pub b{color:var(--spark)}
 #count{color:var(--mute);font-size:14px}
+.cited{color:var(--spark);font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 #more{margin-top:16px;color:var(--ink)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px;text-align:center}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.stage{max-width:380px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
@@ -78,7 +79,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var
       <h1 id="name"></h1>
       <div class="role" id="role"></div>
       <p class="lead" id="tagline"></p>
-      <a class="btn fill" href="#publications">View publications</a><a class="btn" id="scholar" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn fill" href="#publications">View publications</a><a class="btn" id="scholar" target="_blank" rel="noopener">Google Scholar</a><a class="btn" id="orcid" target="_blank" rel="noopener">ORCID</a>
     </div>
     <div class="stage">
       <svg id="stage" viewBox="0 0 320 300" role="img" aria-label="Animation: MQL surface grinding, cylindrical grinding, wire electrical discharge turning, MQL hot turning and near-dry EDM"></svg>
@@ -104,7 +105,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var
       <button type="button" data-type="conference" aria-pressed="false">Conference papers</button>
       <input id="q" type="search" placeholder="Search title, author, journal or year" aria-label="Search publications">
     </div>
-    <div id="count" aria-live="polite"></div><div id="pubs"></div>
+    <div id="cites" class="cited" hidden></div><div id="count" aria-live="polite"></div><div id="pubs"></div>
     <button type="button" class="btn" id="more">Show all</button></section>
   <section id="books"><h2>Books &amp; patents</h2><h3 class="sub">Books</h3><div class="grid" id="bookList"></div>
     <h3 class="sub">Patents</h3><div class="grid" id="patents"></div></section>
@@ -125,6 +126,7 @@ const pair = (id, items) => items.forEach(([h, p]) => $(id).append(card(el("h3",
 $("brand").textContent = S.short;
 ["name", "role", "tagline"].forEach(k => $(k).textContent = S[k]);
 $("scholar").href = S.scholar;
+$("orcid").href = "https://orcid.org/" + S.orcid;
 if (S.photo) { $("photo").src = S.photo; $("photo").alt = S.name; $("photo").hidden = false; }
 S.numbers.forEach(([n, t]) => { const d = el("div"); d.append(el("b", n), el("span", t)); $("stats").append(d); });
 S.about.forEach(t => $("aboutText").append(el("p", t)));
@@ -142,7 +144,8 @@ function showPubs() {
   const found = S.publications.filter(p => p.type === type && (p.text + " " + p.year).toLowerCase().includes(q))
     .sort((a, b) => b.year - a.year || b.n - a.n);
   const shown = all || q ? found : found.slice(0, 10);
-  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); d.append(el("b", String(p.year)), el("span", p.text)); return d; }));
+  $("pubs").replaceChildren(...shown.map(p => { const d = el("div", "", "pub"); const t = el("span", p.text); if (p.cites) t.append(" ", el("em", "Cited by " + p.cites, "cited")); if (p.link) { t.append(" "); const a = el("a", "View"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+    d.append(el("b", String(p.year || "")), t); return d; }));
   $("count").textContent = shown.length + " of " + found.length + " shown";
   $("more").hidden = !!q || found.length <= 10;
   $("more").textContent = all ? "Show fewer" : "Show all " + found.length;
@@ -155,6 +158,57 @@ document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
 $("q").oninput = showPubs;
 $("more").onclick = () => { all = !all; showPubs(); };
 showPubs();
+
+// live data: citation counts from OpenAlex, and papers newer than the CV from OpenAlex and ORCID
+const norm = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const words = t => new Set(String(t || "").toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []);
+const doiOf = t => (String(t || "").match(/10\.\d{4,9}\/\S+/) || [""])[0].toLowerCase();
+const get = u => fetch(u, {headers: {Accept: "application/json"}}).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const known = (title, doi) => S.publications.find(p => (doi && doiOf(p.link) === doi) || (norm(title) && norm(p.text).includes(norm(title))));
+let added = 0;
+const add = (type, year, title, venue, link) => { const p = {n: 1000 + added++, type, year, text: title + (venue ? ", " + venue : "") + ".", link: /^https?:\/\//i.test(link) ? link : ""}; S.publications.push(p); return p; };
+// the listed paper that best matches a title: exact first, then nearly all of the same words
+function match(title, year) {
+  const w = [...words(title)]; let best = null, score = 0;
+  for (const p of S.publications) {
+    if (p.cites !== undefined) continue;
+    const have = words(p.text), part = w.filter(x => have.has(x)).length / (w.length || 1);
+    const v = (norm(p.text).includes(norm(title)) ? 2 : part >= .8 && Math.abs(p.year - year) <= 1 ? part : 0) + (p.year === year ? .05 : 0) + (p.type === "journal" ? .01 : 0);
+    if (v > score && v >= .8) { best = p; score = v; }
+  }
+  return best;
+}
+const refresh = () => {
+  ["journal", "conference"].forEach((k, i) => $("stats").children[i].firstChild.textContent = S.publications.filter(p => p.type === k).length);
+  showPubs();
+};
+async function live() {
+  try {
+    const works = (await get("https://api.openalex.org/works?filter=author.id:" + S.openalex + "&per-page=200&select=title,publication_year,doi,cited_by_count,type,primary_location")).results || [];
+    let total = 0;
+    for (const w of works.sort((a, b) => b.cited_by_count - a.cited_by_count)) {
+      total += w.cited_by_count;
+      if (!w.title || /erratum|preprint|paratext|retraction/.test(w.type)) continue;
+      const doi = doiOf(w.doi);
+      let p = match(w.title, w.publication_year);
+      if (!p && w.publication_year >= S.cvDate && !known(w.title, doi)) p = add("journal", w.publication_year, w.title, w.primary_location?.source?.display_name || "", w.doi || "");
+      if (p) { p.cites = w.cited_by_count; if (!p.link && w.doi) p.link = w.doi; }
+    }
+    if (total) { $("cites").textContent = total.toLocaleString("en") + " citations (OpenAlex; Google Scholar may differ)"; $("cites").hidden = false; }
+    refresh();
+  } catch (e) {}
+  try {
+    for (const g of (await get("https://pub.orcid.org/v3.0/" + S.orcid + "/works")).group || []) {
+      const w = g["work-summary"][0], title = w.title?.title?.value || "";
+      const doi = doiOf((g["external-ids"]?.["external-id"] || []).find(i => i["external-id-type"] === "doi")?.["external-id-value"]);
+      const year = +w["publication-date"]?.year?.value || 0;
+      if (!title || year < S.cvDate - 1 || known(title, doi)) continue;
+      add(/conference/.test(w.type) ? "conference" : "journal", year, title, w["journal-title"]?.value || "", doi ? "https://doi.org/" + doi : w.url?.value || "");
+    }
+    refresh();
+  } catch (e) {}
+}
+live();
 
 S.emails.forEach(m => { const a = el("a", m, "btn fill"); a.href = "mailto:" + m; $("contactBox").append(a); });
 $("foot").textContent = "© " + new Date().getFullYear() + " " + S.name;

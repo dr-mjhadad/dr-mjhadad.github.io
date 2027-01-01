@@ -7,12 +7,13 @@ window.SITE={
  "tagline": "Grinding, superfinishing and sustainable machining, with a focus on minimum quantity lubrication (MQL).",
  "scholar": "https://scholar.google.com/citations?user=lcbE6YsAAAAJ&hl=en",
  "emails": [
+  "mjhadad@ut.ac.ir",
   "m.j.hadad@gmail.com",
   "m_j_hadad@yahoo.com"
  ],
  "numbers": [
   [
-   "75",
+   "77",
    "Journal papers"
   ],
   [
@@ -30,8 +31,8 @@ window.SITE={
  ],
  "about": [
   "Mechanical and manufacturing engineering academic with appointments in Qatar, Iran, Oman and Vietnam, and doctoral and postdoctoral research at the Institute of Grinding Technology & Superfinishing (KSF), Furtwangen University, Germany.",
-  "Since 2025, Associate Professor of Mechanical Engineering at the College of Engineering, University of Tehran, where he also served from 2014 to 2022 and founded and headed the Sustainable Machining Lab. He was Assistant Professor at the University of Doha for Science and Technology (2022–2025).",
-  "Featured in the list of the world's top 2% scientists for 2019 to 2024."
+  "Since 2026, Associate Professor of Mechanical Engineering at the College of Engineering, University of Tehran, where he also served from 2014 to 2022 and founded and headed the Sustainable Machining Lab. He was Assistant Professor at the University of Doha for Science and Technology (2022–2026).",
+  "Featured in the list of the world's top 2% scientists for 2019 to 2026."
  ],
  "research": [
   "Grinding, polishing and superfinishing processes",
@@ -64,22 +65,16 @@ window.SITE={
  ],
  "academic": [
   {
-   "dates": "2025 – Present",
+   "dates": "2026 – Present",
    "role": "Associate Professor, Mechanical Engineering",
    "place": "College of Engineering, University of Tehran, Iran",
    "description": ""
   },
   {
-   "dates": "2022 – 2025",
+   "dates": "2022 – 2026",
    "role": "Assistant Professor, Mechanical Engineering",
    "place": "University of Doha for Science and Technology, Qatar",
    "description": ""
-  },
-  {
-   "dates": "2014 – 2022",
-   "role": "Associate Professor, Manufacturing Engineering",
-   "place": "University of Tehran, Iran",
-   "description": "Founder and Head of the Sustainable Machining Lab."
   },
   {
    "dates": "2020 – 2022",
@@ -88,9 +83,21 @@ window.SITE={
    "description": ""
   },
   {
+   "dates": "2020 – 2022",
+   "role": "Academic Coordinator, dual-degree programme",
+   "place": "University of Tehran, Iran, and Furtwangen University, Germany",
+   "description": "International programme in Precision Manufacturing and Management."
+  },
+  {
    "dates": "2020 – 2021",
    "role": "Assistant Professor, Mechanical Engineering",
    "place": "Sohar University, Oman",
+   "description": ""
+  },
+  {
+   "dates": "2018 – 2020",
+   "role": "Internship Coordinator",
+   "place": "University of Tehran, Iran",
    "description": ""
   },
   {
@@ -98,6 +105,12 @@ window.SITE={
    "role": "Academic Coordinator / Senior Lecturer",
    "place": "Vietnamese-German University, Vietnam",
    "description": "Machining processes and manufacturing technology, Global Production Engineering and Management programme."
+  },
+  {
+   "dates": "2014 – 2022",
+   "role": "Associate Professor, Manufacturing Engineering",
+   "place": "University of Tehran, Iran",
+   "description": "Founder and Head of the Sustainable Machining Lab."
   },
   {
    "dates": "2009 – 2014",
@@ -162,7 +175,7 @@ window.SITE={
   ]
  ],
  "honours": [
-  "World's top 2% scientists list, 2019 – 2024",
+  "World's top 2% scientists list, 2019 – 2026",
   "Special award for the best MSc thesis in mechanical engineering (2003 – 2007), Isfahan University of Technology, 2008",
   "Second in the Tarbiat Modares University PhD entrance test among about 200 participants, 2006",
   "Second place among MSc manufacturing students"
@@ -829,6 +842,21 @@ window.SITE={
    "type": "conference",
    "year": 2020,
    "text": "M.J. Hadad, J. Makarian, “Investigation of the effects of dressing and coolant-lubricant parameters on surface integrity in grinding of Inconel 738” in Persian ISME 2020 Tehran Iran."
+  },
+  {
+   "n": 76,
+   "type": "journal",
+   "year": 2026,
+   "text": "Mehdi Soleymani, Mohammadjafar Hadad, Mehdi Karimi Firouzjaei, Mohammad Mehdi Kasaei (2026), A transient thermophysical finite element framework for EDM turning of WC-Co, Engineering Manufacturing Letters (EML)"
+  },
+  {
+   "n": 77,
+   "type": "journal",
+   "year": 2026,
+   "text": "Mohsen Dehghanpour Abyaneh, Parviz Narimani, Raffaella Sesana, Mohammad Sadegh Javadi, Amir Alinaghizadeh, Mohammadjafar Hadad (2026), Cumulative Machine Learning and Digitalization Insights into Grinding Processes with Multi-Alloy and Multi-Cooling Variability, Engineering Applications of Artificial Intelligence"
   }
- ]
+ ],
+ "orcid": "0000-0001-9944-9817",
+ "openalex": "A5061102495",
+ "cvDate": 2027
 }
