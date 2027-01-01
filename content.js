@@ -860,5 +860,22 @@ window.SITE={
  "openalex": "A5061102495",
  "cvDate": 2027,
  "citationsSource": "openalex",
- "citationsByYear": []
+ "citationsByYear": [],
+ "citedBy": [
+  [
+   "Citations",
+   "",
+   ""
+  ],
+  [
+   "h-index",
+   "",
+   ""
+  ],
+  [
+   "i10-index",
+   "",
+   ""
+  ]
+ ]
 };

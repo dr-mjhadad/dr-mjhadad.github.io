@@ -29,7 +29,7 @@ h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:8px 0}
 .stage{color:var(--ink)}
 #stage{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y;user-select:none}
 .spinhint{text-align:center;font-size:12.5px;color:var(--mute)}
-.chart{grid-column:4;border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px}
+.chart{grid-column:3;border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px}
 .chart[hidden]{display:none}
 .chart figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .chart figcaption b{color:var(--ink);font-size:14.5px}
@@ -39,9 +39,17 @@ h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:8px 0}
 .fx-bg{z-index:-1}.fx-fg{z-index:9}
 .photo{display:block;width:140px;height:140px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--hot);margin-bottom:16px}
 .photo[hidden]{display:none}
-.stats{display:grid;grid-template-columns:1fr 1fr 1.25fr 2.6fr;gap:14px;margin-top:36px}
+.stats{display:grid;grid-template-columns:1fr 1.15fr 1.5fr;gap:14px;margin-top:36px}
 .stats>div{border:1px solid var(--line);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
-.stats>div.pairbox{flex-direction:row;align-items:center;justify-content:flex-start;gap:28px}
+.stats>div.counts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center}
+.stats>div[hidden]{display:none}
+.citedby table{width:100%;border-collapse:collapse;font-size:15px}
+.citedby th,.citedby td{padding:7px 4px;text-align:right;font-weight:400}
+.citedby th:first-child{text-align:left}
+.citedby tr:first-child th{color:var(--mute);font-size:13.5px;border-bottom:1px solid var(--line)}
+.citedby tr:first-child th:first-child{color:var(--ink);font-size:14.5px;font-weight:700}
+.citedby td{color:var(--spark);font-weight:600;font-size:18px}
+.citedby p{color:var(--mute);font-size:13px;margin-top:8px;text-align:right}
 .stats b{display:block;font-size:32px;color:var(--spark);line-height:1.2}
 .stats span{color:var(--mute);font-size:14px}
 section{padding:52px 0 0;scroll-margin-top:56px}
@@ -68,7 +76,7 @@ ul.list li{background:var(--panel);border:1px solid var(--line);border-left:4px 
 .cited{color:var(--spark);font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 #more{margin-top:16px;color:var(--ink)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px;text-align:center}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.stage{max-width:380px}.stats{grid-template-columns:1fr 1fr}.pairbox,.chart{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.stage{max-width:380px}.stats{grid-template-columns:1fr}.chart{grid-column:1}.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -135,11 +143,22 @@ $("brand").textContent = S.short;
 $("scholar").href = S.scholar;
 $("orcid").href = "https://orcid.org/" + S.orcid;
 if (S.photo) { $("photo").src = S.photo; $("photo").alt = S.name; $("photo").hidden = false; }
-// journal and conference get a tile each; the remaining numbers share one, and the chart takes the rest of the row
-const number = ([n, t]) => { const d = el("div"); d.append(el("b", n), el("span", t)); return d; };
-const shared = el("div", "", "pairbox");
-shared.append(...S.numbers.slice(2).map(number));
-$("stats").append(...S.numbers.slice(0, 2).map(number), shared, $("chart"));
+// three tiles: all the counts, the "Cited by" table and the yearly chart
+const counts = el("div", "", "counts"); counts.id = "counts";
+counts.append(...S.numbers.map(([n, t]) => { const d = el("div"); d.append(el("b", n), el("span", t)); return d; }));
+const cited = el("div", "", "citedby"); cited.id = "citedby"; cited.hidden = true;
+$("stats").append(counts, cited, $("chart"));
+const since = new Date().getFullYear() - 5; // the same five-year window Google Scholar shows
+function showMetrics(rows, source) {
+  const table = el("table"), line = (tag, cells) => { const tr = el("tr"); tr.append(...cells.map((c, i) => el(i ? tag : "th", String(c)))); table.append(tr); };
+  line("th", ["Cited by", "All", "Since " + since]);
+  rows.forEach(r => line("td", r));
+  $("citedby").replaceChildren(table, el("p", "Source: " + source));
+  $("citedby").hidden = false;
+}
+const typedMetrics = (S.citedBy || []).filter(r => r[1] !== "" || r[2] !== "");
+const manualMetrics = S.citationsSource === "manual" && typedMetrics.length > 0;
+if (manualMetrics) showMetrics(typedMetrics, "Google Scholar");
 S.about.forEach(t => $("aboutText").append(el("p", t)));
 ["research", "teaching", "honours"].forEach(k => S[k].forEach(t => $(k).append(el("li", t))));
 ["academic", "industry"].forEach(k => S[k].forEach(j => $(k).append(card(el("div", j.dates, "date"), el("h3", j.role), el("p", j.place), el("p", j.description)))));
@@ -190,7 +209,7 @@ function match(title, year) {
   return best;
 }
 const refresh = () => {
-  ["journal", "conference"].forEach((k, i) => $("stats").children[i].firstChild.textContent = S.publications.filter(p => p.type === k).length);
+  ["journal", "conference"].forEach((k, i) => $("counts").children[i].firstChild.textContent = S.publications.filter(p => p.type === k).length);
   showPubs();
 };
 // citations per year; a new year appears by itself once OpenAlex counts it
@@ -221,7 +240,12 @@ if (S.citationsSource === "manual" && typed.length) drawChart(typed, "Google Sch
 else get("https://api.openalex.org/authors/" + S.openalex + "?select=counts_by_year").then(a => drawChart(a.counts_by_year || [], "OpenAlex")).catch(() => {});
 async function live() {
   try {
-    const works = (await get("https://api.openalex.org/works?filter=author.id:" + S.openalex + "&per-page=200&select=title,publication_year,doi,cited_by_count,type,primary_location")).results || [];
+    const works = (await get("https://api.openalex.org/works?filter=author.id:" + S.openalex + "&per-page=200&select=title,publication_year,doi,cited_by_count,counts_by_year,type,primary_location")).results || [];
+    if (!manualMetrics && works.length) {
+      const all = works.map(w => w.cited_by_count), recent = works.map(w => (w.counts_by_year || []).filter(c => c.year >= since).reduce((n, c) => n + c.cited_by_count, 0));
+      const sum = a => a.reduce((n, c) => n + c, 0), h = a => [...a].sort((x, y) => y - x).filter((c, i) => c > i).length, i10 = a => a.filter(c => c >= 10).length;
+      showMetrics([["Citations", sum(all), sum(recent)], ["h-index", h(all), h(recent)], ["i10-index", i10(all), i10(recent)]], "OpenAlex");
+    }
     let total = 0;
     for (const w of works.sort((a, b) => b.cited_by_count - a.cited_by_count)) {
       total += w.cited_by_count;
